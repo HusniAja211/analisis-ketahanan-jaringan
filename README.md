@@ -16,13 +16,16 @@ Nama Tim: KataYoelTim7
 
 **Nama Tim:** KataYoelTim7
 
+### Anggota Kelompok
+
+**Nama Tim:** KataYoelTim7
+
 | No. | Nama Anggota | Akun GitHub |
 |:---:|---|---|
-| 1 | Syilfa Alamsyah | [GitHub]https://github.com/syilfaalamsyahx |
-| 2 | Husni Mubarak | [GitHub]https://github.com/HusniAja211 |
-| 3 | Yoel Hamonangan Lingga | [GitHub](https://github.com/username) |
-| 4 | Archibald Protosov | [GitHub]https://github.com/arch-user0001 |
-| 5 | [Nama Anggota 5] | [GitHub](https://github.com/username) |
+| 1 | Syilfa Alamsyah | [syilfaalamsyahx](https://github.com/syilfaalamsyahx) |
+| 2 | Husni Mubarak | [HusniAja211](https://github.com/HusniAja211) |
+| 3 | Yoel Hamonangan Lingga | - |
+| 4 | Archibald Protosov | [arch-user0001](https://github.com/arch-user0001) |
 
 ## 2. Compiler dan Versi
 
