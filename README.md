@@ -4,21 +4,13 @@
 
 **Nama Proyek:** Network Resilience Analyzer  
 **Mata Kuliah:** Praktikum Struktur Data  
-**Deskripsi Singkat:** Program berbasis terminal untuk merepresentasikan topologi jaringan komputer dan menganalisis konektivitasnya melalui simulasi kegagalan perangkat maupun koneksi.
-
-### Anggota Kelompok
-
-Isi identitas seluruh anggota kelompok yang berkontribusi pada proyek.
-
-Nama Tim: KataYoelTim7
-
-### Anggota Kelompok
-
 **Nama Tim:** KataYoelTim7
 
-### Anggota Kelompok
+**Deskripsi:**
 
-**Nama Tim:** KataYoelTim7
+Network Resilience Analyzer merupakan program berbasis terminal yang digunakan untuk merepresentasikan topologi jaringan komputer dan menganalisis konektivitasnya melalui simulasi kegagalan perangkat maupun koneksi.
+
+### Anggota Kelompok
 
 | No. | Nama Anggota | Akun GitHub |
 |:---:|---|---|
@@ -29,21 +21,20 @@ Nama Tim: KataYoelTim7
 
 ## 2. Compiler dan Versi
 
-Program ini ditulis menggunakan bahasa **C** dan dapat dikompilasi menggunakan GCC.
+Program dikembangkan menggunakan bahasa pemrograman **C** dengan GCC sebagai compiler.
 
-Periksa compiler yang terpasang dengan perintah:
+Untuk memeriksa versi GCC, jalankan perintah berikut:
 
 ```bash
 gcc --version
 ```
 
-Catat versi GCC yang digunakan saat pengujian pada bagian berikut:
+Informasi lingkungan pengembangan:
 
+- **Bahasa Pemrograman:** C
 - **Compiler:** GCC
-- **Versi:** [Isi sesuai hasil `gcc --version`]
-- **Sistem Operasi:** [Isi sistem operasi yang digunakan]
-
-> **Catatan:** Jika ketentuan UAS mewajibkan C++, konfirmasikan terlebih dahulu kepada dosen bahwa penggunaan bahasa C diperbolehkan. Source code proyek ini menggunakan sintaks bahasa C.
+- **Versi GCC:** Sesuai compiler yang digunakan.
+- **Sistem Operasi:** Linux
 
 ## 3. Struktur Data dan Algoritma
 
@@ -51,31 +42,44 @@ Catat versi GCC yang digunakan saat pengujian pada bagian berikut:
 
 | Struktur Data | Penggunaan |
 |---|---|
-| Array | Menyimpan daftar perangkat dan data sementara algoritma. |
-| Linked List | Menyimpan daftar koneksi setiap perangkat melalui *adjacency list*. |
-| Queue | Menyimpan antrean perangkat yang akan dikunjungi saat BFS. |
+| Array | Menyimpan daftar perangkat, status kunjungan, jarak, dan antrean BFS. |
+| Linked List | Menyimpan daftar koneksi setiap perangkat menggunakan adjacency list. |
+| Queue | Menyimpan antrean perangkat yang akan dikunjungi selama proses BFS. |
 | Graph | Merepresentasikan perangkat dan hubungan koneksi dalam jaringan. |
 
-Graph direpresentasikan menggunakan **adjacency list**. Setiap perangkat memiliki linked list yang berisi koneksi-koneksi yang terhubung dengannya. Queue pada BFS diimplementasikan menggunakan array.
+Graph direpresentasikan menggunakan **Adjacency List**. Setiap perangkat memiliki linked list yang menyimpan daftar perangkat lain yang terhubung dengannya.
+
+Graph bersifat tidak berarah (*undirected graph*), sehingga setiap koneksi disimpan dalam dua arah.
+
+Queue diimplementasikan menggunakan array dengan mekanisme `front` dan `rear`.
 
 ### Algoritma
 
-- **Breadth-First Search (BFS):** menelusuri graph untuk menemukan kelompok perangkat yang saling terhubung dan menghitung *Connected Components*.
-- **Dijkstra:** mencari jalur dengan total bobot terkecil antara perangkat asal dan tujuan. Algoritma ini digunakan karena bobot koneksi bernilai positif.
+**1. Breadth-First Search (BFS)**
+
+Digunakan untuk menelusuri perangkat yang saling terhubung dan menghitung jumlah *Connected Components* dalam jaringan.
+
+BFS juga digunakan untuk menganalisis perubahan konektivitas ketika terjadi simulasi kegagalan perangkat maupun koneksi.
+
+**2. Dijkstra (Shortest Path)**
+
+Digunakan untuk mencari jalur dengan total bobot terkecil antara perangkat asal dan perangkat tujuan.
+
+Algoritma Dijkstra dipilih karena bobot setiap koneksi bernilai positif. Implementasinya menggunakan pendekatan *Greedy* dengan memilih perangkat yang memiliki jarak sementara terkecil pada setiap iterasi.
 
 ## 4. Kompilasi dan Menjalankan Program
 
-Pastikan GCC sudah terpasang dan terminal berada di direktori proyek.
+Pastikan GCC sudah terpasang dan terminal berada di direktori utama proyek.
 
 ### Linux
 
-Jika seluruh kode program berada dalam satu file bernama `main.c`, jalankan:
+**Kompilasi:**
 
 ```bash
 gcc main.c -o network_resilience_analyzer
 ```
 
-Setelah proses kompilasi berhasil, jalankan program dengan:
+**Menjalankan program:**
 
 ```bash
 ./network_resilience_analyzer
@@ -83,70 +87,69 @@ Setelah proses kompilasi berhasil, jalankan program dengan:
 
 ### Windows (GCC/MinGW)
 
-Kompilasi program:
+**Kompilasi:**
 
 ```bash
 gcc main.c -o network_resilience_analyzer.exe
 ```
 
-Jalankan program:
+**Menjalankan program:**
 
 ```bash
 network_resilience_analyzer.exe
 ```
 
-> Jika source code disimpan dalam beberapa file `.c`, sertakan seluruh file sumber yang diperlukan pada perintah kompilasi. Sesuaikan nama file dan perintah dengan susunan proyek yang digunakan.
-
 ## 5. Petunjuk Penggunaan Menu
 
-Setelah program dijalankan, menu utama akan ditampilkan di terminal. Masukkan nomor menu sesuai fitur yang ingin digunakan.
+Setelah program dijalankan, menu utama akan ditampilkan di terminal.
 
-| Pilihan Menu | Fitur | Petunjuk Penggunaan |
-|---:|---|---|
-| 1 | Tambah perangkat | Masukkan nama perangkat yang ingin ditambahkan ke jaringan. |
-| 2 | Tambah koneksi | Masukkan nama dua perangkat yang sudah terdaftar, kemudian masukkan bobot koneksi positif. |
-| 3 | Tampilkan topologi | Pilih menu untuk melihat daftar perangkat, status, dan koneksi jaringan. |
-| 4 | Analisis konektivitas | Pilih menu untuk menghitung jumlah *Connected Components* pada jaringan menggunakan BFS. |
-| 5 | Simulasi kegagalan perangkat | Pilih perangkat yang ingin dinonaktifkan sementara, kemudian amati perubahan konektivitas jaringan. |
-| 6 | Simulasi kegagalan koneksi | Pilih koneksi yang ingin dinonaktifkan sementara, kemudian amati perubahan konektivitas jaringan. |
-| 7 | Pencarian jalur terpendek | Masukkan perangkat asal dan tujuan untuk mencari jalur dengan total bobot minimum menggunakan Dijkstra. |
-| 8 | Keluar | Pilih menu untuk mengakhiri program. |
+| Pilihan | Fitur | Deskripsi |
+|:---:|---|---|
+| 1 | Tambah perangkat | Menambahkan perangkat baru ke dalam jaringan dengan memasukkan nama perangkat. |
+| 2 | Tambah koneksi | Menghubungkan dua perangkat yang telah terdaftar dengan menentukan bobot koneksi. |
+| 3 | Tampilkan topologi jaringan | Menampilkan seluruh perangkat, status perangkat, dan daftar koneksinya. |
+| 4 | Analisis konektivitas | Menghitung jumlah Connected Components menggunakan BFS. |
+| 5 | Simulasi kegagalan perangkat | Menonaktifkan sementara perangkat dan menganalisis perubahan konektivitas jaringan. |
+| 6 | Simulasi kegagalan koneksi | Memutus sementara koneksi antara dua perangkat dan menganalisis perubahan konektivitas jaringan. |
+| 7 | Cari jalur terpendek | Mencari jalur dengan total bobot terkecil antara dua perangkat menggunakan Dijkstra. |
+| 0 | Keluar | Mengakhiri program. |
 
-### Alur Penggunaan yang Disarankan
+### Alur Penggunaan
 
-1. Jalankan program.
+1. Jalankan program melalui terminal.
 2. Tambahkan beberapa perangkat melalui menu **Tambah perangkat**.
 3. Hubungkan perangkat melalui menu **Tambah koneksi**.
-4. Periksa susunan jaringan melalui menu **Tampilkan topologi**.
-5. Jalankan **Analisis konektivitas** untuk mengetahui apakah jaringan terhubung.
-6. Coba **Simulasi kegagalan perangkat** atau **Simulasi kegagalan koneksi** untuk melihat dampak kegagalan terhadap jaringan.
-7. Gunakan **Pencarian jalur terpendek** untuk mengetahui jalur dengan total bobot minimum antara dua perangkat.
-8. Pilih **Keluar** untuk mengakhiri program.
-
-> Nomor dan nama menu pada tabel di atas mengikuti susunan fitur yang direncanakan. Pastikan kembali kesesuaiannya dengan nomor dan teks menu pada source code final sebelum README dikumpulkan.
+4. Periksa susunan jaringan melalui menu **Tampilkan topologi jaringan**.
+5. Jalankan **Analisis konektivitas** untuk mengetahui kondisi keterhubungan jaringan.
+6. Gunakan **Simulasi kegagalan perangkat** atau **Simulasi kegagalan koneksi** untuk mengamati dampak kegagalan terhadap jaringan.
+7. Gunakan **Cari jalur terpendek** untuk mengetahui jalur dengan total bobot minimum antara dua perangkat.
+8. Pilih menu **0. Keluar** untuk mengakhiri program.
 
 ## 6. Skenario Pengujian
 
 | ID | Skenario Pengujian | Masukan / Kondisi | Jenis Pengujian |
 |---|---|---|---|
-| TC-01 | Menambahkan perangkat baru ke dalam jaringan. | Memilih menu tambah perangkat, kemudian memasukkan nama perangkat `Router A`. | *Valid Input* |
-| TC-02 | Menambahkan koneksi antara dua perangkat yang sudah terdaftar. | Memilih menu tambah koneksi, memasukkan dua nama perangkat yang valid, kemudian memberikan bobot koneksi sebesar 10. | *Valid Input* |
-| TC-03 | Menganalisis konektivitas jaringan setelah salah satu perangkat penghubung dinonaktifkan. | Membuat jaringan yang seluruh perangkatnya terhubung, kemudian menonaktifkan perangkat yang menjadi penghubung jaringan. | *Boundary Case* |
-| TC-04 | Mencari jalur terpendek antara dua perangkat dalam jaringan. | Memasukkan perangkat asal dan tujuan yang memiliki beberapa kemungkinan jalur dengan bobot berbeda. | *Valid Input* |
-| TC-05 | Memvalidasi penambahan koneksi dengan bobot yang tidak sesuai. | Memasukkan dua perangkat yang valid, kemudian memberikan bobot koneksi sebesar `0`. | *Boundary Case* |
+| TC-01 | Menambahkan perangkat baru ke dalam jaringan. | Memasukkan nama perangkat `Router A`. | Valid Input |
+| TC-02 | Menambahkan koneksi antara dua perangkat. | Memasukkan dua perangkat yang sudah terdaftar dan bobot koneksi sebesar 10. | Valid Input |
+| TC-03 | Menganalisis konektivitas setelah kegagalan perangkat. | Menonaktifkan perangkat yang menjadi penghubung beberapa perangkat dalam jaringan. | Functional Testing |
+| TC-04 | Mencari jalur terpendek antara dua perangkat. | Memasukkan perangkat asal dan tujuan yang memiliki beberapa kemungkinan jalur dengan bobot berbeda. | Functional Testing |
+| TC-05 | Memvalidasi bobot koneksi yang tidak sesuai. | Memasukkan bobot koneksi sebesar 0. | Invalid Input |
 
-Jalankan setiap skenario dan catat keluaran aktual program. Status pengujian hanya ditetapkan **Pass** apabila hasil aktual sesuai dengan hasil yang diharapkan.
+Pengujian dilakukan untuk memastikan setiap fitur berjalan sesuai dengan fungsinya serta mampu menangani masukan yang tidak valid.
 
 ## 7. Batasan Program
 
 - Kapasitas maksimum perangkat adalah 20 perangkat.
+- Setiap perangkat memiliki nama dengan kapasitas maksimum 30 karakter.
 - Koneksi antarperangkat menggunakan bobot positif.
-- Graph bersifat tak berarah (*undirected graph*).
-- Dijkstra digunakan untuk bobot positif; bobot negatif tidak didukung.
+- Graph bersifat tidak berarah (*undirected graph*).
+- Algoritma Dijkstra digunakan untuk koneksi dengan bobot positif.
 - Simulasi kegagalan dilakukan terhadap satu perangkat atau satu koneksi dalam satu waktu.
-- Analisis konektivitas dilakukan dengan menghitung *Connected Components* menggunakan BFS.
-- Program menyimulasikan kegagalan dan memeriksa perubahan konektivitas. Program belum menghitung nilai matematis minimum *Vertex Connectivity* \(\kappa(G)\) atau *Edge Connectivity* \(\lambda(G)\).
+- Perangkat dan koneksi yang mengalami kegagalan hanya dinonaktifkan sementara dan akan dipulihkan setelah simulasi selesai.
+- Analisis konektivitas menggunakan algoritma BFS untuk menghitung jumlah *Connected Components*.
 
 ## 8. Tujuan Pembuatan
 
-Proyek ini dibuat untuk memenuhi tugas akhir Praktikum Struktur Data serta menerapkan konsep struktur data Graph, Array, Linked List, dan Queue, disertai algoritma BFS dan Dijkstra dalam studi kasus analisis ketahanan jaringan komputer.
+Proyek Network Resilience Analyzer dibuat untuk menerapkan konsep struktur data Graph, Array, Linked List, dan Queue serta algoritma Breadth-First Search (BFS) dan Dijkstra dalam studi kasus analisis ketahanan jaringan komputer.
+
+Melalui proyek ini, pengguna dapat merepresentasikan topologi jaringan, menganalisis konektivitas, menyimulasikan kegagalan perangkat maupun koneksi, serta mencari jalur terpendek dalam jaringan.
