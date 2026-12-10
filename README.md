@@ -10,13 +10,15 @@
 
 Isi identitas seluruh anggota kelompok yang berkontribusi pada proyek.
 
-| No. | Nama | NIM |
-|---:|---|---|
-| 1 | [Nama Anggota 1] | [NIM] |
-| 2 | [Nama Anggota 2] | [NIM] |
-| 3 | [Nama Anggota 3] | [NIM] |
-| 4 | [Nama Anggota 4] | [NIM] |
-| 5 | [Nama Anggota 5] | [NIM] |
+Nama Tim: KataYoelTim7
+____________________________________
+| No| Nama                   |[NIM]|
+| 1 | Syilfa Alamsyah        |[NIM]|
+| 2 | Husni Mubarak          |[NIM]|
+| 3 | Yoel Hamonangan Lingga |[NIM]|
+| 4 | Archibald Protosov     |[NIM]|
+| 5 | [Nama Anggota 5]       |[NIM]|
+====================================
 
 ## 2. Compiler dan Versi
 
