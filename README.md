@@ -11,14 +11,18 @@
 Isi identitas seluruh anggota kelompok yang berkontribusi pada proyek.
 
 Nama Tim: KataYoelTim7
-____________________________________
-| No| Nama                   |[NIM]|
-| 1 | Syilfa Alamsyah        |[NIM]|
-| 2 | Husni Mubarak          |[NIM]|
-| 3 | Yoel Hamonangan Lingga |[NIM]|
-| 4 | Archibald Protosov     |[NIM]|
-| 5 | [Nama Anggota 5]       |[NIM]|
-====================================
+
+### Anggota Kelompok
+
+**Nama Tim:** KataYoelTim7
+
+| No. | Nama Anggota | Akun GitHub |
+|:---:|---|---|
+| 1 | Syilfa Alamsyah | [GitHub]https://github.com/syilfaalamsyahx |
+| 2 | Husni Mubarak | [GitHub]https://github.com/HusniAja211 |
+| 3 | Yoel Hamonangan Lingga | [GitHub](https://github.com/username) |
+| 4 | Archibald Protosov | [GitHub]https://github.com/arch-user0001 |
+| 5 | [Nama Anggota 5] | [GitHub](https://github.com/username) |
 
 ## 2. Compiler dan Versi
 
